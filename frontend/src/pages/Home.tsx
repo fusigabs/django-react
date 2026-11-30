@@ -1,4 +1,4 @@
-import { Head, useForm, usePage } from '@inertiajs/react'
+import { Head, router, useForm, usePage } from '@inertiajs/react'
 import type { FormEvent } from 'react'
 
 import {
@@ -91,6 +91,13 @@ const interests: FieldOption[] = [
   { value: 'science', label: 'Natural sciences' },
 ]
 
+const flashLevels = [
+  { level: 'success', label: 'Success', variant: 'success' },
+  { level: 'info', label: 'Info', variant: 'info' },
+  { level: 'warning', label: 'Warning', variant: 'warning' },
+  { level: 'error', label: 'Error', variant: 'destructive' },
+] as const
+
 const alerts = [
   { variant: 'primary', icon: 'info', title: 'Primary' },
   { variant: 'info', icon: 'lightbulb', title: 'Info' },
@@ -99,7 +106,7 @@ const alerts = [
 ] as const
 
 export default function Home({ django_version, greeting_name }: HomeProps) {
-  const { props, flash } = usePage()
+  const { props } = usePage()
   const form = useForm({ name: '' })
   const demo = useForm({
     email: '',
@@ -139,13 +146,6 @@ export default function Home({ django_version, greeting_name }: HomeProps) {
           </CardHeader>
 
           <CardContent className="space-y-4">
-            {flash.messages?.map((m, i) => (
-              <Alert key={i} variant="success" role="status">
-                <Icon name="check_circle" filled />
-                <AlertDescription className="text-foreground">{m.message}</AlertDescription>
-              </Alert>
-            ))}
-
             <p className="text-sm text-muted-foreground">
               {greeting_name
                 ? `Last greeted: ${greeting_name}`
@@ -170,6 +170,27 @@ export default function Home({ django_version, greeting_name }: HomeProps) {
               <Icon name="send" />
             </FormSubmit>
           </CardFooter>
+        </Card>
+
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Flash messages</CardTitle>
+            <CardDescription>
+              Each button posts to Django, which calls messages.&lt;level&gt;() and redirects.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {flashLevels.map(({ level, label, variant }) => (
+              <Button
+                key={level}
+                variant={variant}
+                size="sm"
+                onClick={() => router.post(`/flash/${level}/`, {}, { preserveScroll: true })}
+              >
+                {label}
+              </Button>
+            ))}
+          </CardContent>
         </Card>
 
         <Card className="w-full max-w-md">

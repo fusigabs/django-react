@@ -59,6 +59,33 @@ class HomePageTests(InertiaTestCase):
         self.assertRedirects(response, "/", fetch_redirect_response=False)
 
 
+class FlashDemoTests(InertiaTestCase):
+    def test_each_level_redirects_and_flashes_that_level(self):
+        for level in ("success", "info", "warning", "error"):
+            with self.subTest(level=level):
+                response = self.inertia.post(f"/flash/{level}/")
+
+                self.assertRedirects(response, "/", fetch_redirect_response=False)
+                self.inertia.get("/")
+                messages = self.page()["flash"]["messages"]
+                self.assertEqual(len(messages), 1)
+                self.assertEqual(messages[0]["level"], level)
+                self.assertTrue(messages[0]["message"])
+
+    def test_flash_is_consumed_after_one_page(self):
+        self.inertia.post("/flash/success/")
+        self.inertia.get("/")
+        self.inertia.get("/")
+
+        self.assertNotIn("flash", self.page())
+
+    def test_get_is_not_allowed(self):
+        self.assertEqual(self.client.get("/flash/success/").status_code, 405)
+
+    def test_unknown_level_is_404(self):
+        self.assertEqual(self.client.post("/flash/bogus/").status_code, 404)
+
+
 class CsrfTests(InertiaTestCase):
     def test_post_without_csrf_token_is_rejected(self):
         client = Client(enforce_csrf_checks=True, HTTP_X_INERTIA=True)
