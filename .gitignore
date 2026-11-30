@@ -1,0 +1,49 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Claude Code: personal settings stay local (shared .claude/settings.json is committed)
+.claude/settings.local.json
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Django
+*.sqlite3
+*.sqlite3-journal
+backend/staticfiles/
+backend/media/
+
+# Node / frontend
+node_modules/
+.pnpm-store/
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+.vite/
+*.log
+*.local

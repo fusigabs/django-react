@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@material-symbols/font-400/outlined.css" layer(base);
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Inter Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-info-subtle: var(--info-subtle);
+    --color-info-foreground: var(--info-foreground);
+    --color-info: var(--info);
+    --color-warning-subtle: var(--warning-subtle);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning: var(--warning);
+    --color-success-subtle: var(--success-subtle);
+    --color-success-foreground: var(--success-foreground);
+    --color-success: var(--success);
+    --color-destructive-subtle: var(--destructive-subtle);
+    --color-primary-subtle: var(--primary-subtle);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* UNESCO brand palette (style guide: unesco.org/themes/custom/bunesco8/style-guide). For one-off brand use, e.g. bg-unesco-blue-3; components use the semantic tokens below. */
+@theme {
+    --color-unesco-blue-light: #B2D6F2;
+    --color-unesco-blue: #0077D4;
+    --color-unesco-blue-2: #115A9E;
+    --color-unesco-blue-3: #0E4280;
+    --color-unesco-gray-1: #F1F4F6;
+    --color-unesco-gray-2: #D5DADD;
+    --color-unesco-gray-3: #B1BABE;
+    --color-unesco-gray-4: #7F888F;
+    --color-unesco-gray-5: #4C5054;
+    --color-unesco-black: #212121;
+}
+
+/* UNESCO theme, light only. Secondary/muted use gray1/gray5 instead of the guide's #7F888F, which fails WCAG AA for text. */
+:root {
+    --background: #FFFFFF;
+    --foreground: #212121;
+    --card: #FFFFFF;
+    --card-foreground: #212121;
+    --popover: #FFFFFF;
+    --popover-foreground: #212121;
+    --primary: #0077D4;
+    --primary-foreground: #FFFFFF;
+    --primary-subtle: #CCE4F6;
+    --secondary: #F1F4F6;
+    --secondary-foreground: #212121;
+    --muted: #F1F4F6;
+    --muted-foreground: #4C5054;
+    --accent: #F1F4F6;
+    --accent-foreground: #212121;
+    --destructive: #D8552C;
+    --destructive-subtle: #F7DDD5;
+    --success: #4FB293;
+    --success-foreground: #212121;
+    --success-subtle: #DCF0E9;
+    --warning: #E4A429;
+    --warning-foreground: #212121;
+    --warning-subtle: #FAEDD4;
+    --info: #2D9BB1;
+    --info-foreground: #212121;
+    --info-subtle: #D5EBEF;
+    --border: #B1BABE;
+    --input: #B1BABE;
+    --ring: #0077D4;
+    --chart-1: #4FB293;
+    --chart-2: #2D9BB1;
+    --chart-3: #4B6AD9;
+    --chart-4: #D6664F;
+    --chart-5: #E4A429;
+    --radius: 0.625rem;
+    --sidebar: #F1F4F6;
+    --sidebar-foreground: #212121;
+    --sidebar-primary: #0077D4;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FFFFFF;
+    --sidebar-accent-foreground: #212121;
+    --sidebar-border: #B1BABE;
+    --sidebar-ring: #0077D4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
