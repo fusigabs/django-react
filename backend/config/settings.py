@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django_vite",
     "inertia",
-    "apps.core"
+    "apps.core",
 ]
 
 MIDDLEWARE = [

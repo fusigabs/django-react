@@ -30,6 +30,7 @@ app: ## Create a Django app in backend/apps/ and register it: make app name=blog
 	mkdir backend/apps/$(name)
 	cd backend && uv run manage.py startapp $(name) apps/$(name)
 	rm -r backend/apps/$(name)/migrations
+	printf 'from django.urls import path  # noqa: F401\n\nfrom . import views  # noqa: F401\n\nurlpatterns = []\n' > backend/apps/$(name)/urls.py
 	cd backend && uv run python -c 'import pathlib, re; \
 		p = pathlib.Path("apps/$(name)/apps.py"); \
 		p.write_text(re.sub(r"name = .*", "name = \"apps.$(name)\"\n    label = \"$(name)\"", p.read_text())); \
@@ -37,4 +38,5 @@ app: ## Create a Django app in backend/apps/ and register it: make app name=blog
 		p.write_text(re.sub(r"(INSTALLED_APPS = \[.*?)(\n\])", "\\1\n    \"apps.$(name)\",\\2", p.read_text(), count=1, flags=re.S))'
 	cd backend && uv run ruff check --fix --quiet apps/$(name) && uv run ruff format --quiet apps/$(name)
 	@echo "Created apps.$(name) and added it to INSTALLED_APPS."
+	@echo "To route it, add one line to backend/config/urls.py: path(\"$(name)/\", include(\"apps.$(name).urls\")),"
 	@echo "After adding models, run: cd backend && uv run manage.py makemigrations $(name)"
