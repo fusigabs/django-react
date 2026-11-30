@@ -1,4 +1,4 @@
-# django-react
+# Django + React + Inertia.js Boilerplate
 
 Django backend + Inertia.js v3 + React frontend, styled with Tailwind CSS v4 and shadcn/ui.
 
